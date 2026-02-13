@@ -13,22 +13,8 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-// Create uploads directory if it doesn't exist
-const uploadsDir = path.join(__dirname, 'uploads');
-if (!fs.existsSync(uploadsDir)) {
-    fs.mkdirSync(uploadsDir);
-}
-
-// Configure multer for file uploads
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-        cb(null, uploadsDir);
-    },
-    filename: (req, file, cb) => {
-        const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-        cb(null, uniqueSuffix + path.extname(file.originalname));
-    }
-});
+// Configure multer for memory storage (required for Vercel/Serverless)
+const storage = multer.memoryStorage();
 
 const upload = multer({
     storage: storage,
@@ -75,16 +61,14 @@ app.post('/api/remove-bg', upload.single('image'), async (req, res) => {
             });
         }
 
-        const imagePath = req.file.path;
-
-        // Call remove.bg API
-        console.log('Processing image:', imagePath);
+        // Call remove.bg API using buffer directly
+        console.log('Processing image from buffer:', req.file.originalname);
 
         const response = await axios({
             method: 'post',
             url: 'https://api.remove.bg/v1.0/removebg',
             data: {
-                image_file_b64: fs.readFileSync(imagePath).toString('base64'),
+                image_file_b64: req.file.buffer.toString('base64'),
                 size: 'auto'
             },
             headers: {
@@ -97,29 +81,17 @@ app.post('/api/remove-bg', upload.single('image'), async (req, res) => {
 
         console.log('Remove.bg API success');
 
-        // Clean up uploaded file
-        fs.unlinkSync(imagePath);
-
         // Send processed image as binary response
         res.set('Content-Type', 'image/png');
         res.set('Content-Disposition', 'attachment; filename="removed-bg.png"');
         res.send(Buffer.from(response.data));
 
     } catch (error) {
-        // Clean up uploaded file if it exists
-        if (req.file && fs.existsSync(req.file.path)) {
-            fs.unlinkSync(req.file.path);
-        }
-
         console.error('Error removing background:', error.message);
         if (error.response) {
             console.error('API Error Response:', error.response.status, error.response.data.toString());
-        }
 
-        // Handle specific error cases
-        if (error.response) {
             const statusCode = error.response.status;
-
             if (statusCode === 403) {
                 return res.status(403).json({
                     error: 'Invalid API key',
