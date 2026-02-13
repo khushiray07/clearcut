@@ -320,9 +320,7 @@ function App() {
                                 <span className="px-4 py-2 bg-white/5 rounded-full border border-white/10 text-sm text-gray-300">
                                     🎯 Precise
                                 </span>
-                                <span className="px-4 py-2 bg-white/5 rounded-full border border-white/10 text-sm text-gray-300">
-                                    💎 Free 50 Calls
-                                </span>
+                               
                             </div>
                         </div>
 
