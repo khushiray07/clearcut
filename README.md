@@ -108,66 +108,8 @@ The frontend will start on `http://localhost:5173`
 - **Interactive Elements** - Hover effects and transitions
 - **Color Preview** - Real-time background color changes
 
-## 🔧 API Endpoints
 
-### Backend API
 
-#### `GET /api/health`
-Health check endpoint
-
-**Response:**
-```json
-{
-  "status": "ok",
-  "message": "ClearCut API is running"
-}
-```
-
-#### `POST /api/remove-bg`
-Remove background from uploaded image
-
-**Request:**
-- Method: `POST`
-- Content-Type: `multipart/form-data`
-- Body: `image` (file)
-
-**Response:**
-- Content-Type: `image/png`
-- Binary PNG data
-
-**Error Responses:**
-- `400` - Invalid image or missing file
-- `402` - Insufficient remove.bg credits
-- `403` - Invalid API key
-- `500` - Server error
-- `504` - Request timeout
-
-## 📁 Project Structure
-
-```
-clearcut/
-├── backend/
-│   ├── server.js           # Express server with API endpoints
-│   ├── package.json        # Backend dependencies
-│   ├── .env.example        # Environment variables template
-│   ├── .gitignore         # Git ignore rules
-│   └── uploads/           # Temporary upload directory (auto-created)
-│
-├── frontend/
-│   ├── src/
-│   │   ├── App.jsx        # Main React component
-│   │   ├── main.jsx       # React entry point
-│   │   ├── index.css      # Tailwind CSS and custom styles
-│   │   └── App.css        # Component styles
-│   ├── public/            # Static assets
-│   ├── index.html         # HTML template
-│   ├── package.json       # Frontend dependencies
-│   ├── vite.config.js     # Vite configuration
-│   ├── tailwind.config.js # Tailwind CSS configuration
-│   └── postcss.config.js  # PostCSS configuration
-│
-└── README.md              # This file
-```
 
 ## 🔐 Environment Variables
 
@@ -178,42 +120,6 @@ clearcut/
 | `PORT` | Server port (default: 5000) | No |
 | `REMOVE_BG_API_KEY` | Your remove.bg API key | Yes |
 
-## 🐛 Troubleshooting
-
-### Backend Issues
-
-**Error: "API key not configured"**
-- Make sure you created a `.env` file in the `backend` directory
-- Verify your API key is correctly set in the `.env` file
-
-**Error: "Invalid API key"**
-- Check that your remove.bg API key is valid
-- Ensure there are no extra spaces in the `.env` file
-
-**Error: "Insufficient credits"**
-- Your remove.bg account has run out of credits
-- Visit [remove.bg](https://www.remove.bg/) to purchase more credits
-
-### Frontend Issues
-
-**CORS errors**
-- Ensure the backend is running on port 5000
-- Check that the `API_URL` in `App.jsx` matches your backend URL
-
-**Image not uploading**
-- Check file size (must be under 10MB)
-- Verify file format (PNG, JPG, or WebP only)
-
-## 🎯 Future Enhancements
-
-- [ ] Batch processing for multiple images
-- [ ] Image editing tools (crop, resize, rotate)
-- [ ] Gradient background support
-- [ ] Image background support
-- [ ] User authentication and history
-- [ ] Cloud storage integration
-- [ ] API rate limiting and caching
-
 ## 📄 License
 
 MIT License - feel free to use this project for personal or commercial purposes.
@@ -223,15 +129,6 @@ MIT License - feel free to use this project for personal or commercial purposes.
 - [remove.bg](https://www.remove.bg/) - Background removal API
 - [Tailwind CSS](https://tailwindcss.com/) - CSS framework
 - [Vite](https://vitejs.dev/) - Build tool
-- [React](https://react.dev/) - UI library
-
-## 💡 Tips
-
-- **Free API Tier**: remove.bg offers 50 free API calls per month
-- **Image Quality**: Higher resolution images produce better results
-- **Processing Time**: Larger images may take longer to process
-- **Browser Support**: Works best in modern browsers (Chrome, Firefox, Safari, Edge)
-
 ---
 
 **Built with ❤️ using the MERN stack**
