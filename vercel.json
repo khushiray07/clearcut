@@ -23,7 +23,4 @@
             "dest": "/frontend/$1"
         }
     ],
-    "env": {
-        "REMOVE_BG_API_KEY": "@remove_bg_api_key"
-    }
 }
