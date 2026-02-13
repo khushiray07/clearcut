@@ -193,7 +193,7 @@ function App() {
     const [backgroundColor, setBackgroundColor] = useState('#ffffff');
     const [showColorPicker, setShowColorPicker] = useState(false);
 
-    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+    const API_URL = import.meta.env.PROD ? '' : 'http://localhost:5000';
 
     const handleImageSelect = (e) => {
         const file = e.target.files[0];
